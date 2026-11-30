@@ -1,0 +1,27 @@
+@model TarjetaCuentoVm
+@{
+    var claseCorazon = Model.EsFavorito ? "favorito activo" : "favorito";
+    var emojiCorazon = Model.EsFavorito ? "❤️" : "🤍";
+    var pulsado = Model.EsFavorito ? "true" : "false";
+    var enlace = Model.RutaCuento + "?id=" + Uri.EscapeDataString(Model.Cuento.Id);
+}
+
+<article class="tarjeta-cuento" style="--c1: @Model.Cuento.Color1; --c2: @Model.Cuento.Color2;">
+    <button type="button" class="@claseCorazon" data-favorito="@Model.Cuento.Id"
+            aria-label="Guardar en favoritos" aria-pressed="@pulsado">@emojiCorazon</button>
+    <a class="tarjeta-enlace" href="@enlace">
+        <div class="imagen-wrapper">
+            <span class="emoji-cuento">@Model.Cuento.Emoji</span>
+            <span class="etiqueta-categoria">@Model.Cuento.Categoria</span>
+        </div>
+        <div class="contenido-tarjeta">
+            <div class="meta-tarjeta">
+                <span>⏱ @Model.Cuento.Minutos min</span>
+                <span>🧒 @Model.Cuento.Edad</span>
+            </div>
+            <h3>@Model.Cuento.Titulo</h3>
+            <p>@Model.Cuento.Resumen</p>
+            <span class="enlace-cuento">Leer cuento</span>
+        </div>
+    </a>
+</article>

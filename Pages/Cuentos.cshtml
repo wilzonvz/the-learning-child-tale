@@ -1,0 +1,61 @@
+@page
+@model CuentosModel
+@{
+    ViewData["Title"] = "Todos los cuentos";
+    ViewData["Activo"] = "leer";
+
+    var rutaCuento = "/Cuento";
+    var todos = Model.FiltroAplicado == "Todos" ? "activo" : string.Empty;
+    var tradicionales = Model.FiltroAplicado == "Tradicionales" ? "activo" : string.Empty;
+    var fabulas = Model.FiltroAplicado == "Fábulas" ? "activo" : string.Empty;
+    var aventuras = Model.FiltroAplicado == "Aventuras" ? "activo" : string.Empty;
+    var fantasia = Model.FiltroAplicado == "Fantasía" ? "activo" : string.Empty;
+    var favoritosClase = Model.FiltroAplicado == "Favoritos" ? "activo" : string.Empty;
+    var textoContador = Model.Cuentos.Count == 1 ? "cuento encontrado" : "cuentos encontrados";
+    var claseEstadoVacio = Model.Cuentos.Count == 0 ? "estado-vacio visible" : "estado-vacio";
+}
+
+<!-- Cabecera de la página -->
+<header class="pagina-cabecera">
+    <span class="cabecera-emoji">📚</span>
+    <h1>Todos los cuentos</h1>
+    <p>Elige un cuento y ¡a leer en inglés! Puedes buscar por nombre o filtrar por categoría. Toca el ❤️ para guardar tus favoritos.</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- Buscador y filtros: se envían por GET y Razor consulta la base de datos -->
+    <form method="get" class="herramientas-catalogo">
+        <div class="buscador">
+            <span class="icono-lupa">🔍</span>
+            <input type="search" name="q" value="@Model.Q" placeholder="Buscar un cuento... (ej: pig, cerditos)" aria-label="Buscar un cuento">
+        </div>
+
+        <div class="filtros" id="filtros">
+            <button type="submit" name="filtro" value="Todos" class="filtro @todos">Todos</button>
+            <button type="submit" name="filtro" value="Tradicionales" class="filtro @tradicionales">Tradicionales</button>
+            <button type="submit" name="filtro" value="Fábulas" class="filtro @fabulas">Fábulas</button>
+            <button type="submit" name="filtro" value="Aventuras" class="filtro @aventuras">Aventuras</button>
+            <button type="submit" name="filtro" value="Fantasía" class="filtro @fantasia">Fantasía</button>
+            <button type="submit" name="filtro" value="Favoritos" class="filtro @favoritosClase">❤️ Favoritos</button>
+        </div>
+
+        <p class="contador-cuentos" id="contador">@Model.Cuentos.Count @textoContador</p>
+    </form>
+
+    <!-- Aviso cuando no hay resultados -->
+    <div class="@claseEstadoVacio" id="estado-vacio">
+        <span class="vacio-emoji">🕵️</span>
+        <h3>No encontramos ese cuento</h3>
+        <p>Prueba con otra palabra o elige otra categoría.</p>
+    </div>
+
+    <!-- Cuadrícula con los cuentos devueltos por la consulta -->
+    <div class="exhibicion" id="cuadricula-todos">
+        @foreach (var cuento in Model.Cuentos)
+        {
+            <partial name="_TarjetaCuento" model="new TarjetaCuentoVm(cuento, Model.Favoritos.Contains(cuento.Id), rutaCuento)" />
+        }
+    </div>
+
+</main>

@@ -1,0 +1,17 @@
+# Render Blueprint: https://dashboard.render.com/blueprints
+# Crea el servicio web a partir del Dockerfile de esta carpeta.
+services:
+  - type: web
+    name: the-learning-child-tale
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Con el plan free el archivo SQLite es efímero y se vuelve a sembrar
+      # al reiniciar. Para conservar favoritos, monta un disco persistente
+      # en /data y cambia este valor a /data/tlct.db (ver README.md).
+      - key: DatabasePath
+        value: /tmp/tlct.db

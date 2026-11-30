@@ -1,0 +1,118 @@
+@page "{id?}"
+@model CuentoModel
+@{
+    ViewData["Activo"] = "leer";
+}
+
+@if (Model.Cuento is null)
+{
+    <!-- Cuento no encontrado -->
+    <section class="cuento-no-encontrado">
+        <span class="vacio-emoji">🥚</span>
+        <h2>Ups, este cuento no existe</h2>
+        <p>Puede que el enlace esté roto. Vuelve al catálogo y elige otro cuento.</p>
+        <a asp-page="/Cuentos" class="boton">Ver todos los cuentos</a>
+    </section>
+}
+else
+{
+    var favorito = Model.Favoritos.Contains(Model.Cuento.Id);
+    var rutaCuento = "/Cuento";
+    var claseBotonFavorito = favorito ? "btn-control activo" : "btn-control";
+    var textoFavorito = favorito ? "❤️ Favorito" : "🤍 Favorito";
+    var pulsado = favorito ? "true" : "false";
+    var hrefAnterior = Model.Anterior is null
+        ? string.Empty
+        : rutaCuento + "?id=" + Uri.EscapeDataString(Model.Anterior.Id);
+    var hrefSiguiente = Model.Siguiente is null
+        ? string.Empty
+        : rutaCuento + "?id=" + Uri.EscapeDataString(Model.Siguiente.Id);
+
+    <!-- Portada del cuento -->
+    <header class="lector-portada" id="lector-portada" style="--c1: @Model.Cuento.Color1; --c2: @Model.Cuento.Color2;">
+        <span class="emoji-cuento-grande" id="emoji-cuento">@Model.Cuento.Emoji</span>
+        <h1 id="titulo-cuento">@Model.Cuento.Titulo</h1>
+        <p class="titulo-original" id="titulo-original">@Model.Cuento.TituloEs</p>
+        <div class="meta-cuento" id="meta-cuento">
+            <span>🏷️ @Model.Cuento.Categoria</span>
+            <span>🧒 @Model.Cuento.Edad</span>
+            <span>⏱ @Model.Cuento.Minutos min de lectura</span>
+        </div>
+    </header>
+
+    <div style="text-align: center;">
+        <a asp-page="/Cuentos" class="volver-enlace">← Volver a todos los cuentos</a>
+    </div>
+
+    <!-- Cuerpo del cuento -->
+    <main>
+        <article class="lector-cuerpo" id="lector-cuerpo">
+
+            <!-- Controles del lector -->
+            <div class="controles-lector" id="controles-lector">
+                <button type="button" class="btn-control" id="btn-escuchar">🔊 Escuchar</button>
+                <button type="button" class="btn-control" id="btn-pausa" hidden>⏸ Pausar</button>
+                <button type="button" class="btn-control" id="btn-detener" hidden>⏹ Detener</button>
+                <button type="button" class="btn-control" id="btn-menos" aria-label="Letra más pequeña">A−</button>
+                <button type="button" class="btn-control" id="btn-mas" aria-label="Letra más grande">A＋</button>
+                <button type="button" class="@claseBotonFavorito" id="btn-favorito"
+                        data-favorito="@Model.Cuento.Id"
+                        data-texto-favorito="❤️ Favorito"
+                        data-texto-no-favorito="🤍 Favorito"
+                        aria-pressed="@pulsado">@textoFavorito</button>
+            </div>
+
+            <!-- Texto completo del cuento -->
+            <div class="cuento-texto" id="cuento-texto">
+                @foreach (var parrafo in Model.Parrafos)
+                {
+                    <p>@parrafo.Texto</p>
+                }
+            </div>
+
+            <!-- Lección del cuento -->
+            <div class="tarjeta-moral">
+                <strong>✨ Lección del cuento</strong>
+                <p id="moral-cuento">@Model.Cuento.Moral</p>
+            </div>
+
+            <small class="fuente-cuento" id="fuente-cuento">
+                Inspirado en la lista de <a href="@Model.Cuento.Fuente" target="_blank" rel="noopener">Guiainfantil.com</a> ✨
+            </small>
+        </article>
+
+        <!-- Navegación al cuento anterior / siguiente -->
+        <nav class="navegacion-cuento">
+            @if (Model.Anterior is not null)
+            {
+                <a class="navegar-cuento anterior" id="cuento-anterior" href="@hrefAnterior">
+                    <span class="direccion">← Cuento anterior</span>
+                    <span class="nombre-cuento" id="nombre-anterior">@Model.Anterior.Emoji @Model.Anterior.Titulo</span>
+                </a>
+            }
+            @if (Model.Siguiente is not null)
+            {
+                <a class="navegar-cuento siguiente" id="cuento-siguiente" href="@hrefSiguiente">
+                    <span class="direccion">Cuento siguiente →</span>
+                    <span class="nombre-cuento" id="nombre-siguiente">@Model.Siguiente.Emoji @Model.Siguiente.Titulo</span>
+                </a>
+            }
+        </nav>
+
+        <!-- Cuentos relacionados -->
+        <section class="seccion">
+            <h2 class="titulo-seccion">También te puede gustar 💛</h2>
+            <p class="subtitulo-seccion">Más cuentos de la misma categoría.</p>
+            <div class="exhibicion" id="cuadricula-relacionados">
+                @foreach (var otro in Model.Relacionados)
+                {
+                    <partial name="_TarjetaCuento" model="new TarjetaCuentoVm(otro, Model.Favoritos.Contains(otro.Id), rutaCuento)" />
+                }
+            </div>
+        </section>
+    </main>
+}
+
+@section Scripts {
+    <script src="~/js/cuento.js" asp-append-version="true"></script>
+}

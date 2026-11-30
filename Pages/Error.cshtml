@@ -1,0 +1,19 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<header class="pagina-cabecera">
+    <span class="cabecera-emoji">😕</span>
+    <h1>Algo salió mal</h1>
+    <p>Ha ocurrido un error al procesar la página. Vuelve a intentarlo en unos momentos.</p>
+</header>
+
+<main class="contenedor" style="text-align: center; padding-bottom: 40px;">
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Identificador de la petición:</strong> <code>@Model.RequestId</code></p>
+    }
+    <p style="margin-top: 20px;"><a asp-page="/Index" class="boton">Volver al inicio</a></p>
+</main>

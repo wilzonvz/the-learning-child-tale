@@ -1,0 +1,62 @@
+﻿@{
+    var activo = ViewData["Activo"] as string ?? string.Empty;
+    var claseInicio = activo == "inicio" ? "activo" : string.Empty;
+    var claseLeer = activo == "leer" ? "activo" : string.Empty;
+    var titulo = ViewData["Title"] as string ?? "The Learning Child Tale";
+    var tituloPagina = titulo.Contains("The Learning Child Tale")
+        ? titulo
+        : titulo + " — The Learning Child Tale";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@tituloPagina</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra de navegación (compartida por todas las páginas) -->
+    <nav class="nav-principal">
+        <ul class="menu">
+            <li><a asp-page="/Index" class="@claseInicio">Inicio</a></li>
+            <li><a asp-page="/Cuentos" class="@claseLeer">Leer</a></li>
+            <li><a href="/#servicios">Servicios</a></li>
+            <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    @RenderBody()
+
+    <!-- Pie de página / contacto -->
+    <footer class="pie-pagina" id="contacto">
+        <div class="pie-contenido">
+            <div class="pie-marca">
+                <h3>📚 The Learning Child Tale</h3>
+                <p>Página interactiva de cuentos en inglés para niños. Proyecto de la materia Programación de Sitios Web, migrado a Razor Pages con base de datos. Los cuentos son adaptaciones propias y simplificadas de cuentos tradicionales, tomados de la lista de
+                    <a href="https://www.guiainfantil.com/servicios/Cuentos/Ingles/index.htm" target="_blank" rel="noopener" style="color: var(--azul);">Guiainfantil.com</a>.</p>
+            </div>
+
+            <div class="pie-enlaces">
+                <h4>Contacto</h4>
+                <a href="mailto:hola@learningchildtale.com">hola@learningchildtale.com</a>
+                <a asp-page="/Cuentos">📖 Catálogo de cuentos</a>
+                <a href="/#servicios">🎈 Servicios</a>
+                <a href="https://www.guiainfantil.com/servicios/Cuentos/Ingles/index.htm" target="_blank" rel="noopener">Fuente de los cuentos</a>
+            </div>
+        </div>
+
+        <p class="pie-copy">© 2026 The Learning Child Tale — Hecho con ❤️ para niños que aprenden inglés</p>
+    </footer>
+
+    <!-- Token antiforgery para las peticiones AJAX de favoritos -->
+    <form id="formulario-token" method="post" style="display:none" aria-hidden="true">@Html.AntiForgeryToken()</form>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

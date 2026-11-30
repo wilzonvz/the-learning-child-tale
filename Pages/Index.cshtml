@@ -1,0 +1,77 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "The Learning Child Tale";
+    ViewData["Activo"] = "inicio";
+    var rutaCuento = "/Cuento";
+}
+
+<!-- Bienvenida -->
+<header class="bienvenida">
+    <span class="emoji-flotante emoji-flotante--1">📖</span>
+    <span class="emoji-flotante emoji-flotante--2">🐻</span>
+    <span class="emoji-flotante emoji-flotante--3">🌙</span>
+    <span class="emoji-flotante emoji-flotante--4">🦊</span>
+
+    <h1 id="bienvenida-principal">¡Bienvenido a The Learning Child Tale!</h1>
+    <p>A los niños les entusiasma todo lo que sea nuevo y curioso. Aprender otro idioma es un reto que normalmente agrada a todos ellos. El aprendizaje de un segundo idioma puede empezar desde la cuna y debe iniciarse de la misma manera que la lengua materna: el primer contacto es auditivo.</p>
+    <p>¡Aquí encontrarás cuentos mágicos en inglés para leer, escuchar y aprender jugando!</p>
+
+    <div class="botonera">
+        <a asp-page="/Cuentos" class="boton boton--grande">Leer todos los cuentos 📚</a>
+        <a href="#frecuentes" class="boton boton--naranja boton--grande">Cuentos frecuentes ⭐</a>
+    </div>
+</header>
+
+<!-- Cuadrícula de cuentos frecuentes (los lee Razor desde la base de datos) -->
+<section class="seccion" id="frecuentes">
+    <div class="contenedor">
+        <h2 class="titulo-seccion" data-revelar>Cuentos frecuentes ⭐</h2>
+        <p class="subtitulo-seccion" data-revelar>Los favoritos de los niños: los cuentos que más se leen una y otra vez.</p>
+
+        <div class="exhibicion" id="cuadricula-frecuentes">
+            @foreach (var cuento in Model.Frecuentes)
+            {
+                <partial name="_TarjetaCuento" model="new TarjetaCuentoVm(cuento, Model.Favoritos.Contains(cuento.Id), rutaCuento)" />
+            }
+        </div>
+
+        <div style="text-align: center;" data-revelar>
+            <a asp-page="/Cuentos" class="boton">Ver los @Model.TotalCuentos cuentos completos →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Servicios -->
+<section class="seccion seccion--suave" id="servicios">
+    <div class="contenedor">
+        <h2 class="titulo-seccion" data-revelar>Nuestros servicios 🎈</h2>
+        <p class="subtitulo-seccion" data-revelar>Todo lo que puedes hacer en The Learning Child Tale.</p>
+
+        <div class="bento">
+            <article class="tarjeta-servicio" style="--c1: #E8F7FF; --c2: #0081C9;" data-revelar>
+                <span class="servicio-emoji">📖</span>
+                <h3>Cuentos completos</h3>
+                <p>27 cuentos tradicionales, fábulas y aventuras en inglés, con vocabulario sencillo para niños.</p>
+            </article>
+
+            <article class="tarjeta-servicio" style="--c1: #FFEAF6; --c2: #E03A92;" data-revelar>
+                <span class="servicio-emoji">🔊</span>
+                <h3>Escucha el cuento</h3>
+                <p>Cada cuento se puede escuchar en voz alta mientras el texto se ilumina párrafo por párrafo.</p>
+            </article>
+
+            <article class="tarjeta-servicio" style="--c1: #EAFBEF; --c2: #17964A;" data-revelar>
+                <span class="servicio-emoji">🌟</span>
+                <h3>La lección del cuento</h3>
+                <p>Cada historia termina con una moraleja fácil de entender, en español y en inglés.</p>
+            </article>
+
+            <article class="tarjeta-servicio" style="--c1: #FFF3E0; --c2: #E07B00;" data-revelar>
+                <span class="servicio-emoji">❤️</span>
+                <h3>Tus favoritos</h3>
+                <p>Marca los cuentos que más te gusten con el corazón y encuéntralos luego en el catálogo.</p>
+            </article>
+        </div>
+    </div>
+</section>

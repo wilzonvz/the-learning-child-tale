@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# SQLite (la base se genera sola al arrancar)
+*.db
+*.db-shm
+*.db-wal
+
+# Sistemas operativos / editores
+.DS_Store
+Thumbs.db
+.idea/

@@ -1,0 +1,24 @@
+@page
+@{
+    ViewData["Title"] = "Acerca del proyecto";
+}
+
+<!-- El about.html original estaba vacío; aquí queda documentado el proyecto. -->
+<header class="pagina-cabecera">
+    <span class="cabecera-emoji">🎓</span>
+    <h1>Acerca del proyecto</h1>
+    <p>Traslado del sitio web de HTML, CSS y JavaScript a Razor Pages (ASP.NET Core) con base de datos SQLite.</p>
+</header>
+
+<main class="contenedor">
+    <section class="seccion" style="text-align: center;">
+        <h2 class="titulo-seccion">The Learning Child Tale</h2>
+        <p class="subtitulo-seccion">27 cuentos en inglés para leer, escuchar y aprender jugando.</p>
+        <p style="max-width: 720px; margin: 0 auto;">
+            Proyecto de la materia Programación de Sitios Web. La versión original era un sitio estático;
+            esta versión usa Razor Pages para consultar los cuentos en SQLite y guardar los favoritos
+            por visitante. El despliegue se realiza en Render con un contenedor Docker.
+        </p>
+        <p style="margin-top: 24px;"><a asp-page="/Cuentos" class="boton">Ver los cuentos →</a></p>
+    </section>
+</main>
