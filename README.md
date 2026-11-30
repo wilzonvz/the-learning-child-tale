@@ -13,6 +13,14 @@ Incluye:
 
 ---
 
+## Demo en Render
+
+- URL pública: **https://the-learning-child-tale.onrender.com**
+- Despliegue automático activado: cada `push` a `main` dispara un sync del Blueprint definido en `render.yaml`.
+- Con el plan Free, la instancia se suspende por inactividad; la primera visita después de un rato puede tardar ~50 s en responder.
+
+---
+
 ## Requisitos
 
 - [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (probado con 9.0.300).
